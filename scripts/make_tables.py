@@ -2,18 +2,15 @@
 """Generate LaTeX table fragments from the trigger table and the session logs.
 
 Writes:
-    protocol/tables/triggers.tex   trigger code table (from triggers.py)
+    protocol/tables/triggers.tex   trigger code table (from protocol/triggers.json)
     report/tables/sessions.tex     one row per session (from data/sessions.csv)
     report/tables/solves.tex       one row per solve   (from data/solves.csv)
 
 Run after every session, then rebuild the tex files.
 """
 import csv
+import json
 import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from triggers import TRIGGERS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -30,7 +27,9 @@ def write(path, text):
 
 
 def triggers_table():
-    rows = "\n".join(f"  {c} & \\texttt{{{esc(n)}}} & {esc(m)} \\\\" for c, (n, m) in TRIGGERS.items())
+    with open(os.path.join(ROOT, "protocol", "triggers.json"), encoding="utf-8") as f:
+        triggers = json.load(f)
+    rows = "\n".join(f"  {t['code']} & \\texttt{{{esc(t['name'])}}} & {esc(t['meaning'])} \\\\" for t in triggers)
     return ("\\begin{tabular}{r l p{8.5cm}}\n\\toprule\nCode & Name & Meaning \\\\\n\\midrule\n"
             f"{rows}\n\\bottomrule\n\\end{{tabular}}\n")
 

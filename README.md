@@ -18,6 +18,23 @@ data/raw/                fNIRS recordings (git-ignored)
 examples/                old runner scripts used as reference
 ```
 
+## Desktop app (Rust + Tauri + Svelte, in development)
+
+The Python server and browser views are being replaced by a single desktop app
+(`src/`, `src-tauri/`). Design: `docs/superpowers/specs/2026-09-13-tauri-migration-design.md`;
+plan: `docs/superpowers/plans/2026-09-13-tauri-migration.md`; decisions in `docs/adr/`.
+Until the cutover commit lands, the Python sections below are still how a session is run.
+
+Linux dev box (Arch/CachyOS): `sudo pacman -S --needed webkit2gtk-4.1 base-devel curl wget file openssl librsvg xdotool cmake`,
+then create the machine-local `.cargo/config.toml` described in the plan (Task 2, Step 2).
+
+```
+npm ci
+npm run tauri dev                      # control panel + subject display
+cd src-tauri && cargo test             # engine, byte-compat golden tests, driver
+npm run test:unit && npm run check && npm run lint
+```
+
 ## Setup (Windows 11 acquisition PC)
 
 ```

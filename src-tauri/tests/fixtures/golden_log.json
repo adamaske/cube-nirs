@@ -1,0 +1,138 @@
+{
+  "subject": 1,
+  "session": 1,
+  "started": "2026-09-02T22:17:33",
+  "params": {
+    "subject": 1,
+    "session": 1,
+    "trials": 2,
+    "rest_pre": 0.2,
+    "rest_post": 0.2,
+    "scramble_len": 20,
+    "seed": 42,
+    "stream_name": "Trigger",
+    "stream_type": "Markers",
+    "source_id": "cube-nirs",
+    "no_lsl": true,
+    "no_beep": true,
+    "comment": "golden, \"quoted\" \u00e9"
+  },
+  "seed": 42,
+  "stream": {
+    "name": "Trigger",
+    "type": "Markers",
+    "source_id": "cube-nirs"
+  },
+  "triggers": {
+    "1": "SESSION_START",
+    "2": "SESSION_END",
+    "10": "REST_PRE",
+    "20": "PLAN",
+    "30": "SOLVE",
+    "40": "REST_POST",
+    "50": "BREAK",
+    "60": "DNF",
+    "99": "ABORT"
+  },
+  "markers": [
+    {
+      "code": 1,
+      "name": "SESSION_START",
+      "t_wall": 1788380253.0039062,
+      "t_lsl": 5000.125
+    },
+    {
+      "code": 10,
+      "name": "REST_PRE",
+      "t_wall": 1788380254.5039062,
+      "t_lsl": 5000.4951
+    },
+    {
+      "code": 20,
+      "name": "PLAN",
+      "t_wall": 1788380256.0039062,
+      "t_lsl": 5001.6054
+    },
+    {
+      "code": 30,
+      "name": "SOLVE",
+      "t_wall": 1788380257.5039062,
+      "t_lsl": 5003.4559
+    },
+    {
+      "code": 40,
+      "name": "REST_POST",
+      "t_wall": 1788380259.0039062,
+      "t_lsl": 5006.0466
+    },
+    {
+      "code": 50,
+      "name": "BREAK",
+      "t_wall": 1788380260.5039062,
+      "t_lsl": 5009.3775
+    },
+    {
+      "code": 10,
+      "name": "REST_PRE",
+      "t_wall": 1788380262.0039062,
+      "t_lsl": 5013.4486
+    },
+    {
+      "code": 20,
+      "name": "PLAN",
+      "t_wall": 1788380263.5039062,
+      "t_lsl": 5018.2599
+    },
+    {
+      "code": 30,
+      "name": "SOLVE",
+      "t_wall": 1788380265.0039062,
+      "t_lsl": 5023.8114
+    },
+    {
+      "code": 40,
+      "name": "REST_POST",
+      "t_wall": 1788380266.5039062,
+      "t_lsl": 5030.1031
+    },
+    {
+      "code": 60,
+      "name": "DNF",
+      "t_wall": 1788380268.0039062,
+      "t_lsl": 5037.135
+    },
+    {
+      "code": 2,
+      "name": "SESSION_END",
+      "t_wall": 1788380269.5039062,
+      "t_lsl": 5044.9071
+    }
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "scramble": "B U2 L D B F R U D F2 U2 D2 B2 F' D' F' U B' L' D",
+      "dnf": false,
+      "t_rest_pre": 5000.4951,
+      "t_plan": 5001.6054,
+      "t_solve": 5003.4559,
+      "t_rest_post": 5006.0466,
+      "plan_s": 1.85,
+      "solve_s": 2.591,
+      "break_s": 7.1
+    },
+    {
+      "trial": 2,
+      "scramble": "U' B R' B2 U' F' U2 R2 L2 F' R U R U F' D' F2 L2 D' U",
+      "dnf": true,
+      "t_rest_pre": 5013.4486,
+      "t_plan": 5018.2599,
+      "t_solve": 5023.8114,
+      "t_rest_post": 5030.1031,
+      "plan_s": 5.551,
+      "solve_s": 6.292
+    }
+  ],
+  "completed": true,
+  "ended": "2026-09-02T22:18:05.123456"
+}

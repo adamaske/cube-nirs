@@ -1,0 +1,11 @@
+[
+  { "code": 1, "name": "SESSION_START", "meaning": "Session begins; recording should already be running" },
+  { "code": 2, "name": "SESSION_END", "meaning": "Session ends; stop the recording after this" },
+  { "code": 10, "name": "REST_PRE", "meaning": "Pre-trial rest onset (eyes open, cube on table, 20 s)" },
+  { "code": 20, "name": "PLAN", "meaning": "Planning/inspection onset: subject picks up the cube and inspects, no turning" },
+  { "code": 30, "name": "SOLVE", "meaning": "Solve onset: first turn allowed. Also marks end of PLAN" },
+  { "code": 40, "name": "REST_POST", "meaning": "Post-trial rest onset: cube put down. Also marks end of SOLVE (solve time = t40 - t30)" },
+  { "code": 50, "name": "BREAK", "meaning": "Inter-trial break onset (2 min). Subject scrambles the cube during this" },
+  { "code": 60, "name": "DNF", "meaning": "Trial flagged as not properly solved / aborted by the subject" },
+  { "code": 99, "name": "ABORT", "meaning": "Session aborted by the experimenter" }
+]

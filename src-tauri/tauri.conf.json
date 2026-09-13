@@ -1,0 +1,56 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "cube-nirs",
+  "version": "0.1.0",
+  "identifier": "com.adamaske.cube-nirs",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "cube-nirs",
+        "url": "index.html",
+        "width": 1400,
+        "height": 900,
+        "resizable": true
+      },
+      {
+        "label": "subject",
+        "title": "cube-nirs subject display",
+        "url": "subject.html",
+        "create": false,
+        "visible": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "focus": false,
+        "skipTaskbar": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Adam Emile Aske",
+    "homepage": "https://github.com/adamaske/cube-nirs",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

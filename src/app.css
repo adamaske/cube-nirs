@@ -1,0 +1,26 @@
+/* Control-panel tokens (never imported by the subject display). */
+:root {
+  --bg: #16181d;
+  --bg-raised: #22252c;
+  --bg-hover: #263041;
+  --border: #3a3f48;
+  --border-soft: #2c313a;
+  --text: #e6e6e6;
+  --text-muted: #9aa3ad;
+  --text-faint: #6c7480;
+  --heading: #9fb4c7;
+  --accent: #2f6fb0;
+  --ok: #6fbf73;
+  --go: #3d8b40;
+  --warn: #a8842c;
+  --bad: #d06060;
+  --danger: #7a2727;
+  --link: #7aa7d0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}

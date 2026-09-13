@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def test_cli_end_to_end(tmp_path):
-    for d in ("scripts", "app"):
+    for d in ("scripts", "app", "protocol"):
         shutil.copytree(os.path.join(ROOT, d), tmp_path / d,
                         ignore=shutil.ignore_patterns("__pycache__", "web"))
     # start ENTER, t1: plan, solve, break, t2: plan, solve (+spares)
@@ -48,7 +48,7 @@ def test_cli_end_to_end(tmp_path):
 
 
 def test_cli_auto_session_increment(tmp_path):
-    for d in ("scripts", "app"):
+    for d in ("scripts", "app", "protocol"):
         shutil.copytree(os.path.join(ROOT, d), tmp_path / d,
                         ignore=shutil.ignore_patterns("__pycache__", "web"))
     (tmp_path / "data").mkdir()

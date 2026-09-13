@@ -1,27 +1,20 @@
 """Trigger (event marker) table for the Rubik's Cube fNIRS project.
 
-This is the single source of truth for the integer codes pushed on the LSL
-stream.  `protocol/protocol.tex` documents the same table; if you change it
-here, regenerate the tex table with `python scripts/make_tables.py`.
+The single source of truth is `protocol/triggers.json` (ADR 0003): an ordered
+array of {code, name, meaning} that the Rust app embeds and
+`scripts/make_tables.py` renders into `protocol/tables/triggers.tex`. This
+module keeps the Python session runner working until the cutover.
 
 Convention: tens digit = phase, ones digit = sub-event.
 """
+import json
+import os
 
-TRIGGERS = {
-    # code : (name, meaning)
-    1:  ("SESSION_START", "Session begins; recording should already be running"),
-    2:  ("SESSION_END",   "Session ends; stop the recording after this"),
+_TRIGGERS_JSON = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "protocol", "triggers.json")
 
-    10: ("REST_PRE",      "Pre-trial rest onset (eyes open, cube on table, 20 s)"),
-    20: ("PLAN",          "Planning/inspection onset: subject picks up the cube and inspects, no turning"),
-    30: ("SOLVE",         "Solve onset: first turn allowed. Also marks end of PLAN"),
-    40: ("REST_POST",     "Post-trial rest onset: cube put down. Also marks end of SOLVE (solve time = t40 - t30)"),
-
-    50: ("BREAK",         "Inter-trial break onset (2 min). Subject scrambles the cube during this"),
-
-    60: ("DNF",           "Trial flagged as not properly solved / aborted by the subject"),
-    99: ("ABORT",         "Session aborted by the experimenter"),
-}
+with open(_TRIGGERS_JSON, encoding="utf-8") as _f:
+    TRIGGERS = {t["code"]: (t["name"], t["meaning"]) for t in json.load(_f)}
 
 NAME_TO_CODE = {name: code for code, (name, _) in TRIGGERS.items()}
 

@@ -18,3 +18,10 @@ report/*.fdb_latexmk
 report/*.synctex.gz
 report/*.toc
 *.pdf
+# Tauri app
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+# machine-local build flags (see Task 2 Step 2)
+.cargo/
