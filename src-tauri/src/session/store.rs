@@ -100,11 +100,16 @@ impl Store {
         read_csv(&self.solves_csv())
     }
 
-    /// Read `logs/<base>.json`; `base` may not contain a path separator or
-    /// start with a dot.
+    /// Read `logs/<base>.json`; `base` may not contain a path separator or a
+    /// drive colon, or start with a dot.
     pub fn read_log(&self, base: &str) -> Result<serde_json::Value, String> {
         let not_found = || format!("no log '{base}'");
-        if base.is_empty() || base.contains('/') || base.contains('\\') || base.starts_with('.') {
+        if base.is_empty()
+            || base.contains('/')
+            || base.contains('\\')
+            || base.contains(':')
+            || base.starts_with('.')
+        {
             return Err(not_found());
         }
         let text = fs::read_to_string(self.log_path(base)).map_err(|_| not_found())?;
@@ -228,7 +233,7 @@ mod tests {
     #[test]
     fn read_log_rejects_path_traversal() {
         let store = Store::open(&temp_dir("traversal")).unwrap();
-        for bad in ["../secrets", "..", ".hidden", "a/b", "a\\b", ""] {
+        for bad in ["../secrets", "..", ".hidden", "a/b", "a\\b", "C:foo", ""] {
             assert!(store.read_log(bad).is_err(), "{bad} should be refused");
         }
         assert_eq!(store.read_log("nope"), Err("no log 'nope'".to_string()));

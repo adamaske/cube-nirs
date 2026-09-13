@@ -167,6 +167,9 @@ pub fn write_saved_config(config_dir: &Path, saved: &SavedConfig) -> Result<(), 
 #[derive(Default)]
 pub struct SessionState {
     inner: Mutex<Inner>,
+    /// Held for the whole of `session_start`, so two overlapping starts can
+    /// never both pass the live check and install competing runs.
+    arming: Mutex<()>,
 }
 
 #[derive(Default)]
@@ -241,6 +244,11 @@ impl SessionState {
         self.run().is_some_and(|r| r.is_live())
     }
 
+    /// The arming lock, or `None` when another start is in progress.
+    pub fn try_arm(&self) -> Option<std::sync::MutexGuard<'_, ()>> {
+        self.arming.try_lock().ok()
+    }
+
     pub fn install_run(&self, run: RunHandle) {
         self.inner.lock().unwrap().run = Some(run);
     }
@@ -270,6 +278,16 @@ mod tests {
     use super::*;
     use crate::session::store::testing::temp_dir;
     use crate::session::State;
+
+    #[test]
+    fn only_one_start_can_arm_at_a_time() {
+        let state = SessionState::default();
+        let first = state.try_arm();
+        assert!(first.is_some());
+        assert!(state.try_arm().is_none());
+        drop(first);
+        assert!(state.try_arm().is_some());
+    }
 
     #[test]
     fn advance_gate_matches_the_python_supervisor() {

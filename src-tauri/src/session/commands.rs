@@ -198,6 +198,9 @@ pub async fn session_start(
     config
         .validate()
         .map_err(|e| AppError::msg(format!("invalid config: {e}")))?;
+    let _arming = state
+        .try_arm()
+        .ok_or_else(|| AppError::msg("a session is already being armed"))?;
     if state.is_live() {
         return Err(AppError::msg("a session is already running"));
     }
