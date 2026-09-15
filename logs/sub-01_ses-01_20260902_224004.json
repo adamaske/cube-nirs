@@ -1,0 +1,78 @@
+{
+  "subject": 1,
+  "session": 1,
+  "started": "2026-09-02T22:40:04.711677",
+  "params": {
+    "subject": 1,
+    "session": 1,
+    "trials": 5,
+    "rest_pre": 20.0,
+    "rest_post": 45.0,
+    "scramble_len": 20,
+    "seed": null,
+    "stream_name": "Trigger",
+    "stream_type": "Markers",
+    "source_id": "cube-nirs",
+    "no_lsl": false,
+    "no_beep": false,
+    "comment": ""
+  },
+  "seed": 1788381604,
+  "stream": {
+    "name": "Trigger",
+    "type": "Markers",
+    "source_id": "cube-nirs"
+  },
+  "triggers": {
+    "1": "SESSION_START",
+    "2": "SESSION_END",
+    "10": "REST_PRE",
+    "20": "PLAN",
+    "30": "SOLVE",
+    "40": "REST_POST",
+    "50": "BREAK",
+    "60": "DNF",
+    "99": "ABORT"
+  },
+  "markers": [
+    {
+      "code": 1,
+      "name": "SESSION_START",
+      "t_wall": 1788381606.2819188,
+      "t_lsl": 13990.367986558
+    },
+    {
+      "code": 10,
+      "name": "REST_PRE",
+      "t_wall": 1788381606.2824879,
+      "t_lsl": 13990.368546727
+    },
+    {
+      "code": 20,
+      "name": "PLAN",
+      "t_wall": 1788381626.288382,
+      "t_lsl": 14010.374447874
+    },
+    {
+      "code": 30,
+      "name": "SOLVE",
+      "t_wall": 1788381629.0312762,
+      "t_lsl": 14013.117340858
+    },
+    {
+      "code": 40,
+      "name": "REST_POST",
+      "t_wall": 1788381630.765692,
+      "t_lsl": 14014.851757614
+    },
+    {
+      "code": 99,
+      "name": "ABORT",
+      "t_wall": 1788381647.4412053,
+      "t_lsl": 14031.527268115
+    }
+  ],
+  "trials": [],
+  "completed": false,
+  "ended": "2026-09-02T22:40:47.441592"
+}

@@ -1,0 +1,96 @@
+{
+  "subject": 1,
+  "session": 1,
+  "started": "2026-09-02T22:38:26.235761",
+  "params": {
+    "subject": 1,
+    "session": 1,
+    "trials": 5,
+    "rest_pre": 20.0,
+    "rest_post": 45.0,
+    "scramble_len": 20,
+    "seed": null,
+    "stream_name": "Trigger",
+    "stream_type": "Markers",
+    "source_id": "cube-nirs",
+    "no_lsl": false,
+    "no_beep": true,
+    "comment": ""
+  },
+  "seed": 1788381506,
+  "stream": {
+    "name": "Trigger",
+    "type": "Markers",
+    "source_id": "cube-nirs"
+  },
+  "triggers": {
+    "1": "SESSION_START",
+    "2": "SESSION_END",
+    "10": "REST_PRE",
+    "20": "PLAN",
+    "30": "SOLVE",
+    "40": "REST_POST",
+    "50": "BREAK",
+    "60": "DNF",
+    "99": "ABORT"
+  },
+  "markers": [
+    {
+      "code": 1,
+      "name": "SESSION_START",
+      "t_wall": 1788381517.255578,
+      "t_lsl": 13901.341641754
+    },
+    {
+      "code": 10,
+      "name": "REST_PRE",
+      "t_wall": 1788381517.256012,
+      "t_lsl": 13901.342071756
+    },
+    {
+      "code": 20,
+      "name": "PLAN",
+      "t_wall": 1788381537.2565796,
+      "t_lsl": 13921.342642518
+    },
+    {
+      "code": 30,
+      "name": "SOLVE",
+      "t_wall": 1788381541.2582016,
+      "t_lsl": 13925.344267346
+    },
+    {
+      "code": 40,
+      "name": "REST_POST",
+      "t_wall": 1788381544.094253,
+      "t_lsl": 13928.180317133
+    },
+    {
+      "code": 50,
+      "name": "BREAK",
+      "t_wall": 1788381589.0959017,
+      "t_lsl": 13973.181967033
+    },
+    {
+      "code": 99,
+      "name": "ABORT",
+      "t_wall": 1788381602.4409072,
+      "t_lsl": 13986.526973418
+    }
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "scramble": "F U' R L2 D2 B2 R2 F' L2 B' F' D U L2 D2 F' R2 D' U F2",
+      "dnf": false,
+      "t_rest_pre": 13901.342071756,
+      "t_plan": 13921.342642518,
+      "t_solve": 13925.344267346,
+      "t_rest_post": 13928.180317133,
+      "plan_s": 4.002,
+      "solve_s": 2.836
+    }
+  ],
+  "completed": false,
+  "ended": "2026-09-02T22:40:02.441714"
+}

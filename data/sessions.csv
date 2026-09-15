@@ -1,0 +1,4 @@
+subject,session,date,trials_completed,trials_planned,mean_solve_s,best_solve_s,completed,log,comment
+1,1,2026-09-02 22:38,1,5,2.84,2.84,0,sub-01_ses-01_20260902_223826,
+1,1,2026-09-02 22:40,0,5,,,0,sub-01_ses-01_20260902_224004,
+1,2,2026-09-13 23:07,0,5,,,0,sub-01_ses-02_20260913_230738,
